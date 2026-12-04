@@ -5,11 +5,14 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: piratenloot
     steps:
       - uses: actions/checkout@v4
+      - name: Dateien anzeigen und Projekt suchen
+        run: |
+          find . -not -path './.git/*' -type f | head -60
+          S=$(find . -name settings.gradle | head -n1)
+          if [ -z "$S" ]; then echo "FEHLER: keine settings.gradle im Repository gefunden"; exit 1; fi
+          echo "DIR=$(dirname "$S")" >> $GITHUB_ENV
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,8 +21,9 @@ jobs:
         with:
           gradle-version: 8.10.2
       - run: gradle build
+        working-directory: ${{ env.DIR }}
       - uses: actions/upload-artifact@v4
         with:
           name: piratenloot-jar
-          path: piratenloot/build/libs/*.jar
+          path: ${{ env.DIR }}/build/libs/*.jar
           

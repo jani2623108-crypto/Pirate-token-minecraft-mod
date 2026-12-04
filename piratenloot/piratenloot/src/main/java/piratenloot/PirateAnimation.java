@@ -73,7 +73,7 @@ public class PirateAnimation {
         // Herzschlag, wird schneller
         int beatEvery = Math.max(4, 20 - age / 6);
         if (age % beatEvery == 0) {
-            w.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_NOTE_BLOCK_BASEDRUM.value(), SoundCategory.PLAYERS, 1.5f, 0.5f + progress);
+            w.playSound(null, player.getBlockPos(), SoundEvents.BLOCK_NOTE_BLOCK_BASEDRUM.value(), SoundCategory.PLAYERS, 1.5f, (float) (0.5 + progress));
         }
 
         // Titel-Countdown
